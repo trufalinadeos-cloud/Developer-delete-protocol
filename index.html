@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocolo de eliminación de datos — Simulación</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#101b27;--line:#294154;--cyan:#58d7e8;--muted:#9bb0bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#142b3b,#080d14 60%);color:#e8f4f7;font:16px/1.5 system-ui,sans-serif}
+main{width:min(680px,100%);border:1px solid var(--line);background:rgba(13,24,35,.96);border-radius:14px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0009}
+.tag{color:var(--cyan);font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.14em}h1{font-size:clamp(23px,5vw,32px);margin:12px 0 8px}p{color:var(--muted)}
+.warning{border:1px solid #7c3945;background:#351b25;padding:14px;border-radius:8px;color:#ffdce1;margin:22px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}button{border:1px solid var(--line);border-radius:7px;padding:12px 22px;color:#e8f4f7;background:#1a2b3a;font-weight:700;font-size:15px;cursor:pointer}
+button.primary{background:#164b59;border-color:#3ba9bb}.hidden{display:none}.status{color:var(--cyan);font:700 13px ui-monospace,monospace;margin:20px 0 8px}
+.bar{height:18px;border:1px solid #426174;background:#071018;border-radius:99px;overflow:hidden}.fill{width:0%;height:100%;background:linear-gradient(90deg,#1c91a5,#72f0d1);transition:width .25s linear}
+.percent{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:130px;max-height:220px;overflow:auto;background:#050a0f;border:1px solid #1c3445;border-radius:8px;padding:13px;color:#9bd7c9;font:12px/1.6 ui-monospace,monospace}
+.foot{font-size:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}.done{color:#8cf0c4;font-weight:700}
+</style>
+</head>
+<body><main>
+<div class="tag">DEVELOPER DATA CONTROL // SIMULATION MODE</div>
+<h1>Protocolo de eliminación de datos</h1>
+<p>Solicitud de operación detectada. Revise la acción antes de continuar.</p>
+<section id="confirm">
+<div class="warning"><strong>¿Está seguro de que desea eliminar los datos del sistema?</strong><br>Esta acción es irreversible.</div>
+<p>Esta interfaz es una demostración ficticia. No tiene acceso a sistemas, servidores ni datos reales.</p>
+<div class="actions"><button class="primary" id="yes">SÍ — CONTINUAR</button><button id="no">NO — CANCELAR</button></div>
+</section>
+<section id="progress" class="hidden" aria-live="polite">
+<div class="status" id="status">INICIALIZANDO SIMULACIÓN...</div><div class="bar"><div class="fill" id="fill"></div></div>
+<div class="percent"><span id="pct">0%</span><span id="timer">02:30</span></div><pre id="log"></pre>
+</section>
+<section id="cancelled" class="hidden" aria-live="polite"><h2>Operación cancelada</h2><p>PROTOCOLO DE ELIMINACIÓN DE DATOS DESACTIVADO</p></section>
+<section id="complete" class="hidden" aria-live="polite"><h2 class="done">SIMULACIÓN COMPLETADA</h2><p>La secuencia visual ha finalizado. No se eliminó ni modificó ningún dato.</p></section>
+<p class="foot">SIMULACIÓN VISUAL • SIN CONEXIÓN A SERVIDORES • SIN ACCIONES SOBRE DATOS REALES</p>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),duration=150000;
+const messages=["Solicitud recibida [SIMULADA]","Validando contexto de ejecución...","Preparando entorno de demostración...","Comprobando permisos ficticios...","Inventariando elementos de prueba...","Generando registro local de actividad...","Ejecutando secuencia visual...","Verificando integridad de la demostración...","Cerrando tareas simuladas...","Finalizando protocolo de demostración..."];
+let started=false;
+$("no").addEventListener("click",()=>{$("confirm").classList.add("hidden");$("cancelled").classList.remove("hidden")});
+$("yes").addEventListener("click",()=>{if(started)return;started=true;$("confirm").classList.add("hidden");$("progress").classList.remove("hidden");const start=Date.now();let last=-1;
+const tick=()=>{const elapsed=Date.now()-start,ratio=Math.min(elapsed/duration,1),percent=Math.floor(ratio*100);$("fill").style.width=percent+"%";$("pct").textContent=percent+"%";
+const remaining=Math.max(0,Math.ceil((duration-elapsed)/1000));$("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+const index=Math.min(messages.length-1,Math.floor(ratio*messages.length));if(index!==last){last=index;$("status").textContent=messages[index].toUpperCase();$("log").textContent+="["+new Date().toLocaleTimeString("es-AR")+"] "+messages[index]+"\n";$("log").scrollTop=$("log").scrollHeight}
+if(ratio<1)requestAnimationFrame(tick);else{$("status").textContent="SECUENCIA FINALIZADA";$("log").textContent+="[OK] Simulación completada. Ningún dato real fue modificado.\n";$("complete").classList.remove("hidden")}};tick()})})();
+</script></body></html>
