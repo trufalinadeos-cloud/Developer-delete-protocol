@@ -14,7 +14,7 @@ main{width:min(680px,100%);border:1px solid var(--line);background:rgba(13,24,35
 button.primary{background:#164b59;border-color:#3ba9bb}.hidden{display:none}.status{color:var(--cyan);font:700 13px ui-monospace,monospace;margin:20px 0 8px}
 .bar{height:18px;border:1px solid #426174;background:#071018;border-radius:99px;overflow:hidden}.fill{width:0%;height:100%;background:linear-gradient(90deg,#1c91a5,#72f0d1);transition:width .25s linear}
 .percent{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:130px;max-height:220px;overflow:auto;background:#050a0f;border:1px solid #1c3445;border-radius:8px;padding:13px;color:#9bd7c9;font:12px/1.6 ui-monospace,monospace}
-.foot{font-size:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}.done{color:#8cf0c4;font-weight:700}
+.disclaimer{position:fixed;right:10px;bottom:8px;margin:0;color:#9bb0bf;font:9px/1.3 system-ui,sans-serif;opacity:.55;text-align:right;max-width:220px;pointer-events:none}.done{color:#8cf0c4;font-weight:700}
 </style>
 </head>
 <body><main>
@@ -23,7 +23,6 @@ button.primary{background:#164b59;border-color:#3ba9bb}.hidden{display:none}.sta
 <p>Solicitud de operación detectada. Revise la acción antes de continuar.</p>
 <section id="confirm">
 <div class="warning"><strong>¿Está seguro de que desea eliminar los datos del sistema?</strong><br>Esta acción es irreversible.</div>
-<p>Esta interfaz es una demostración ficticia. No tiene acceso a sistemas, servidores ni datos reales.</p>
 <div class="actions"><button class="primary" id="yes">SÍ — CONTINUAR</button><button id="no">NO — CANCELAR</button></div>
 </section>
 <section id="progress" class="hidden" aria-live="polite">
@@ -32,8 +31,8 @@ button.primary{background:#164b59;border-color:#3ba9bb}.hidden{display:none}.sta
 </section>
 <section id="cancelled" class="hidden" aria-live="polite"><h2>Operación cancelada</h2><p>PROTOCOLO DE ELIMINACIÓN DE DATOS DESACTIVADO</p></section>
 <section id="complete" class="hidden" aria-live="polite"><h2 class="done">SIMULACIÓN COMPLETADA</h2><p>La secuencia visual ha finalizado. No se eliminó ni modificó ningún dato.</p></section>
-<p class="foot">SIMULACIÓN VISUAL • SIN CONEXIÓN A SERVIDORES • SIN ACCIONES SOBRE DATOS REALES</p>
 </main>
+<p class="disclaimer">Simulación visual. No se modifican datos reales ni se accede a servidores.</p>
 <script>
 (()=>{const $=id=>document.getElementById(id),duration=150000;
 const messages=["Solicitud recibida [SIMULADA]","Validando contexto de ejecución...","Preparando entorno de demostración...","Comprobando permisos ficticios...","Inventariando elementos de prueba...","Generando registro local de actividad...","Ejecutando secuencia visual...","Verificando integridad de la demostración...","Cerrando tareas simuladas...","Finalizando protocolo de demostración..."];
