@@ -35,7 +35,7 @@ button.primary{background:#164b59;border-color:#3ba9bb}.hidden{display:none}.sta
 <p class="disclaimer">Simulación visual. No se modifican datos reales ni se accede a servidores.</p>
 <script>
 (()=>{const $=id=>document.getElementById(id),duration=150000;
-const messages=["Solicitud recibida [SIMULADA]","Validando contexto de ejecución...","Preparando entorno de demostración...","Comprobando permisos ficticios...","Inventariando elementos de prueba...","Generando registro local de actividad...","Ejecutando secuencia visual...","Verificando integridad de la demostración...","Cerrando tareas simuladas...","Finalizando protocolo de demostración..."];
+const messages=["Solicitud recibida","Validando contexto de ejecución...","Preparando entorno de demostración...","Comprobando permisos ficticios...","Inventariando elementos de prueba...","Generando registro local de actividad...","Ejecutando secuencia visual...","Verificando integridad de la demostración...","Cerrando tareas simuladas...","Finalizando protocolo de demostración..."];
 let started=false;
 $("no").addEventListener("click",()=>{$("confirm").classList.add("hidden");$("cancelled").classList.remove("hidden")});
 $("yes").addEventListener("click",()=>{if(started)return;started=true;$("confirm").classList.add("hidden");$("progress").classList.remove("hidden");const start=Date.now();let last=-1;
